@@ -1,70 +1,257 @@
-# Getting Started with Create React App
+# AI-Powered RFP Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Overview
+This project is an AI-powered end-to-end procurement workflow automation system that streamlines Request for Proposal (RFP) creation, vendor selection, email sending, vendor response parsing, and proposal comparison using AI. It transforms unstructured procurement workflows into structured digital processes using modern machine learning techniques.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Features
+- Create RFPs from natural language using AI.
+- Store and manage vendors in MongoDB.
+- Send RFPs via Gmail SMTP.
+- Read Gmail inbox using secure Gmail OAuth integration.
+- Automatically parse vendor emails using AI (Mistral + Ollama).
+- Store proposals automatically.
+- Compare vendor responses.
+- Auto-simulate vendor replies for testing.
+- End-to-end pipeline fully automated.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Frontend
+- React
+- Axios
 
-### `npm test`
+### Backend
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Gmail API with OAuth2
+- Nodemailer
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### AI
+- Ollama
+- Mistral model
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Folder Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+backend/
+├── server.js
+├── gmail-auth.js
+├── credentials.json          ← Google OAuth client secrets
+├── token.json                ← Gmail OAuth access token generated after auth
+│
+├── routes/
+│   ├── rfps.js
+│   ├── vendors.js
+│   ├── proposals.js
+│   └── email.js
+│
+├── models/
+│   ├── Rfp.js
+│   ├── Vendor.js
+│   └── Proposal.js
+│
+├── utils/
+│   ├── ai.js
+│   ├── email.js
+│   ├── vendorBot.js
+│   └── gmailOauthListener.js
+│
+└── .env.example
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+frontend/
+└── src/
+    ├── pages/
+    │   ├── RfpDetails.jsx
+    │   ├── VendorTable.jsx
+    │   └── ProposalComparison.jsx
+    ├── api/
+    │   ├── rfpApi.js
+    │   └── proposalApi.js
+    ├── App.js
+    └── main.jsx
+```
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Setup Instructions
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Clone Repository
+```bash
+git clone https://github.com/yourusername/rfp-management-system
+cd rfp-management-system
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Backend Setup
+```bash
+cd backend
+npm install
+```
 
-## Learn More
+Create `.env` file:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```env
+MONGO_URI=your_mongodb_connection_string
+EMAIL_USER=yourgmail@gmail.com
+EMAIL_PASS=not_required_if_using_oauth
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+### Start Ollama AI
+```bash
+ollama serve
+ollama pull mistral
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+### Gmail OAuth Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+1. Go to Google Cloud Console.
+2. Create a new project.
+3. Enable Gmail API.
+4. Create OAuth Client (Desktop App).
+5. Download credentials.json.
+6. Place inside backend folder.
 
-### Making a Progressive Web App
+Generate token:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+node gmail-auth.js
+```
 
-### Advanced Configuration
+This will create:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```
+backend/token.json
+```
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Start Backend Server
+```bash
+npm start
+```
 
-### `npm run build` fails to minify
+Expected logs:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+📥 Gmail API listening...
+Server running on port 5000
+```
+
+---
+
+### Frontend Setup
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Open in browser:
+
+```
+http://localhost:3000
+```
+
+---
+
+## API Endpoints
+
+Create RFP:
+```http
+POST /api/rfps/from-text
+```
+
+Get RFPs:
+```http
+GET /api/rfps
+```
+
+Add Vendor:
+```http
+POST /api/vendors
+```
+
+Send RFP:
+```http
+POST /api/rfps/:id/send
+```
+
+Fetch Proposals:
+```http
+GET /api/proposals?rfp_id=...
+```
+
+Simulate inbound email:
+```http
+POST /api/email/inbound
+```
+
+---
+
+## AI Role
+
+Mistral via Ollama is used to:
+- Convert free text to RFP schema
+- Parse vendor replies
+- Extract pricing data
+- Normalize text responses
+
+---
+
+## Known Limitations
+
+- Single user only
+- No attachments supported
+- No authentication
+- No price ranking
+- No vendor scoring
+- No email threading
+
+---
+
+## Future Scope
+
+- Proposal AI ranking
+- PDF parsing
+- Document uploads
+- Vendor analytics
+- Multi-user auth system
+- Cloud deployment
+
+---
+
+## Demo Flow
+
+1. Create RFP from UI
+2. Select vendors
+3. Send RFP email
+4. Auto vendor replies
+5. Gmail parsed automatically
+6. Proposals stored
+7. Compare results
+
+---
+
+## Tools Used
+
+ChatGPT  
+Ollama  
+MongoDB Compass  
+Postman  
+Gmail API  
+
+---
+
+
