@@ -1,0 +1,12 @@
+.rfp-details {
+  padding: 20px;
+}
+.send-rfp-vendors-btn {
+  padding: 10px;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  box-shadow: 1px 1px 1px 1px rgb(88, 88, 88);
+  margin-top: 10px;
+}

@@ -1,0 +1,12 @@
+nav {
+  background-color: black;
+  display: flex;
+  gap: 20px;
+  justify-content: flex-end;
+  padding: 10px;
+}
+nav a {
+  color: whitesmoke;
+  text-decoration: none;
+  font-weight: 600;
+}

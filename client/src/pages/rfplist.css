@@ -1,0 +1,23 @@
+.rfps {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 70%;
+  margin-top: 20px;
+}
+.rfps th,
+.rfps td {
+  width: 33%;
+  padding: 10px;
+  vertical-align: middle;
+  word-wrap: break-word;
+  text-align: left;
+  border: 1px solid rgb(177, 177, 177);
+}
+.rfps-management {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rfps-management a {
+  text-decoration: none;
+}

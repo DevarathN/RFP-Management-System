@@ -1,0 +1,20 @@
+.create-rfp {
+  width: 30%;
+  margin: 0 auto;
+}
+.create-rfp textarea {
+  border: 1px solid black;
+  border-radius: 5px;
+  padding: 10px;
+}
+.create-rfp button {
+  padding: 10px;
+  color: white;
+  border-radius: 5px;
+  background-color: black;
+  border: none;
+  box-shadow: 1px 1px 1px 1px grey;
+  font-size: 15px;
+  margin-top: 5px;
+  font-weight: 600;
+}
